@@ -72,8 +72,12 @@
                       <p class="intake-acc__qa-question" data-acc-question></p>
                       <div class="intake-acc__qa-answer">
                         <label class="intake-choice__field">
-                          <span class="sr-only">Full name</span>
-                          <input class="intake-input" name="preferredName" autocomplete="name" required />
+                          <span>First name</span>
+                          <input class="intake-input" name="firstName" autocomplete="given-name" required />
+                        </label>
+                        <label class="intake-choice__field">
+                          <span>Last name</span>
+                          <input class="intake-input" name="lastName" autocomplete="family-name" required />
                         </label>
                       </div>
                     </div>
@@ -665,6 +669,6 @@
     </footer>
   </div>
 
-  <script type="module" src="js/questionnaire.js?v=190"></script>
+  <script type="module" src="js/questionnaire.js?v=191"></script>
 </body>
 </html>
