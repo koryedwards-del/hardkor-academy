@@ -349,6 +349,9 @@ const occupationAccordion = document.getElementById('occupation-accordion');
 const bodyAccordion = document.getElementById('body-accordion');
 const exerciseAccordion = document.getElementById('exercise-accordion');
 
+const accordionPreview = new URLSearchParams(window.location.search).get('layout') === 'accordion';
+const accordionSectionButtons = [];
+
 let step = 0;
 let questionnaireStarted = false;
 let programBuilt = false;
@@ -1749,6 +1752,38 @@ function beginQuestionnaire() {
   saveQuestionnaireDraft(buildQuestionnaireDraftSnapshot());
 }
 
+function initSectionAccordion() {
+  if (!accordionPreview) return;
+  document.getElementById('q-step-heading')?.parentElement?.setAttribute('hidden', '');
+  const reviewNote = document.getElementById('q-step-heading-note');
+  if (reviewNote) panels[panels.length - 1].prepend(reviewNote);
+
+  panels.forEach((panel, index) => {
+    const heading = document.createElement('h2');
+    heading.className = 'q-section-heading';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'q-section-toggle';
+    button.textContent = STEP_HEADINGS[index];
+    panel.id ||= `q-section-${index + 1}`;
+    button.setAttribute('aria-controls', panel.id);
+    button.setAttribute('aria-expanded', String(index === step));
+    button.addEventListener('click', () => {
+      if (index === step || programBuilt) return;
+      const blocked = panels.findIndex((_, prior) => prior < index && !canProceed(prior));
+      if (blocked !== -1) {
+        showStep(blocked);
+        highlightStepValidationErrors(blocked);
+        return;
+      }
+      showStep(index);
+    });
+    heading.append(button);
+    panel.before(heading);
+    accordionSectionButtons.push(button);
+  });
+}
+
 function showStep(index) {
   const nextStep = Math.max(0, Math.min(index, panels.length - 1));
   if (nextStep !== step) {
@@ -1757,6 +1792,7 @@ function showStep(index) {
   step = nextStep;
   panels.forEach((panel, i) => {
     panel.hidden = i !== step;
+    accordionSectionButtons[i]?.setAttribute('aria-expanded', String(i === step));
   });
   renderNav();
   renderStepHeading();
@@ -1991,6 +2027,7 @@ function isFreshQuestionnaireEntry() {
 
 function boot() {
   try {
+    initSectionAccordion();
     syncIntakeQuestionNumbers();
     bindEvents();
     initQuestionnaireMobileNav({ stepNavEl: stepNav, formEl: form });
