@@ -480,8 +480,12 @@ function readForm() {
   const data = new FormData(form);
   const birthDate = String(data.get('birthDate') || '').trim();
   const age = ageFromBirthDate(birthDate);
+  const firstName = String(data.get('firstName') || '').trim();
+  const lastName = String(data.get('lastName') || '').trim();
   return {
-    preferredName: String(data.get('preferredName') || '').trim(),
+    firstName,
+    lastName,
+    preferredName: [firstName, lastName].filter(Boolean).join(' '),
     referrerName: String(data.get('referrerName') || '').trim(),
     email: String(data.get('email') || '').trim(),
     emailConfirm: String(data.get('emailConfirm') || '').trim(),
@@ -544,7 +548,10 @@ function setFormControlValue(name, value) {
 function writeFormValues(values) {
   if (!values) return;
 
-  setFormControlValue('preferredName', values.preferredName);
+  // Older drafts stored the full name in one field.
+  const [legacyFirstName = '', ...legacyLastName] = String(values.preferredName || '').trim().split(/\s+/);
+  setFormControlValue('firstName', values.firstName ?? legacyFirstName);
+  setFormControlValue('lastName', values.lastName ?? legacyLastName.join(' '));
   setFormControlValue('referrerName', values.referrerName);
   setFormControlValue('email', values.email);
   setFormControlValue('emailConfirm', values.emailConfirm);
@@ -685,7 +692,8 @@ function infoFieldSummary(fieldId, values) {
 function validateInfoField(fieldId, values) {
   switch (fieldId) {
     case 'preferredName':
-      if (!values.preferredName) return 'Enter your full name.';
+      if (!values.firstName) return 'Enter the athlete’s first name.';
+      if (!values.lastName) return 'Enter the athlete’s last name.';
       return '';
     case 'sex':
       if (!values.sex) return 'Select female or male.';
@@ -869,9 +877,9 @@ function bindInfoAccordion() {
     scheduleInfoAccordionRender(true);
   });
 
-  infoAccordion.addEventListener('change', () => {
+  infoAccordion.addEventListener('change', (event) => {
     renderInfoAccordionState();
-    maybeAdvanceInfoField();
+    if (event.target.name !== 'firstName') maybeAdvanceInfoField();
     updateStepNav();
   });
 
@@ -881,6 +889,10 @@ function bindInfoAccordion() {
     if (!(target instanceof HTMLInputElement)) return;
     if (target.type === 'radio') return;
     event.preventDefault();
+    if (target.name === 'firstName') {
+      focusFieldIfAllowed(form.elements.namedItem('lastName'));
+      return;
+    }
     advanceInfoField();
   });
 
