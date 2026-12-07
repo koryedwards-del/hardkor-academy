@@ -85,3 +85,8 @@
 .academy-feature .feature-placeholder img{width:100%;max-width:180px;height:auto;object-fit:contain}
 @media(max-width:800px){.academy-feature{grid-template-columns:minmax(0, 110px) minmax(0, 1fr);gap:16px}.academy-feature .feature-copy h2{font-size:clamp(1.5rem,4vw,2rem)}}
 @media(max-width:400px){.academy-feature{grid-template-columns:minmax(0, 80px) minmax(0, 1fr);gap:12px}}
+
+/* Alternating training tip backgrounds. */
+.lesson-library .lesson-card{padding:28px 24px;background:#191919}
+.lesson-library .lesson-card:nth-child(even){background:#0c0c0c}
+@media(max-width:600px){.lesson-library .lesson-card{padding:24px 16px}}
