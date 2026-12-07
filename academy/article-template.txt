@@ -26,9 +26,9 @@
   <nav>
     <a href="/" class="nav-logo"><img class="brand-emblem" src="/img/brand/hardkor-logo-official-h.png" alt="" width="700" height="603"><span>The HARDKOR Diet</span></a>
     <ul class="nav-links">
+      <li><a href="/academy/" aria-current="page">HARDKOR Academy</a></li>
       <li><a href="/#sample">THE DIET</a></li>
       <li><a href="/#who">Meet Your Guide</a></li>
-      <li><a href="/academy/" aria-current="page">HARDKOR Academy</a></li>
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/privacypolicy/">Privacy Policy</a></li>
     </ul>
@@ -39,9 +39,9 @@
     </div>
   </nav>
   <div class="mobile-nav" id="mobile-nav">
+    <a href="/academy/" aria-current="page">HARDKOR Academy</a>
     <a href="/#sample">THE DIET</a>
     <a href="/#who">Meet Your Guide</a>
-    <a href="/academy/" aria-current="page">HARDKOR Academy</a>
     <a href="/contact/">Contact</a>
     <a href="/privacypolicy/">Privacy Policy</a>
   </div>
@@ -51,9 +51,9 @@
   <footer>
     <div class="footer-logo"><img class="brand-emblem" src="/img/brand/hardkor-logo-official-h.png" alt="" width="700" height="603"><span>The HARDKOR Diet</span></div>
     <ul class="footer-links">
+      <li><a href="/academy/" aria-current="page">HARDKOR Academy</a></li>
       <li><a href="/#sample">THE DIET</a></li>
       <li><a href="/#who">Meet Your Guide</a></li>
-      <li><a href="/academy/" aria-current="page">HARDKOR Academy</a></li>
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/privacypolicy/">Privacy Policy</a></li>
     </ul>
