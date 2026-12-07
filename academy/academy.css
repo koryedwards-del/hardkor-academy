@@ -33,3 +33,12 @@
 .academy a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
 @media(max-width:800px){.academy-feature{grid-template-columns:1fr;gap:20px}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.page.academy{padding:90px 20px 60px}.lesson-grid{grid-template-columns:1fr}.academy-hero{margin-bottom:24px}.academy-feature{padding-bottom:24px}}
+
+/* Editorial library: preserve original thumbnail proportions. */
+.lesson-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.lesson-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start;padding:24px 0;border-bottom:1px solid var(--gray-mid)}
+.lesson-card .lesson-media{aspect-ratio:auto;background:transparent}
+.lesson-card .lesson-media img{height:auto;object-fit:contain}
+.lesson-card .library-transcript h4{font-family:var(--font-heading);font-size:1.5rem;margin:0 0 12px;color:var(--text-light)}
+.lesson-card .library-transcript p{margin:0 0 1em;line-height:1.7;color:var(--text-light)}
+@media(max-width:600px){.lesson-card{grid-template-columns:minmax(0,1fr);gap:20px}}
