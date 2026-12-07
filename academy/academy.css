@@ -42,3 +42,8 @@
 .lesson-card .library-transcript h4{font-family:var(--font-heading);font-size:1.5rem;margin:0 0 12px;color:var(--text-light)}
 .lesson-card .library-transcript p{margin:0 0 1em;line-height:1.7;color:var(--text-light)}
 @media(max-width:600px){.lesson-card{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* Place lesson metadata, title and description above the thumbnail. */
+.lesson-card > a:first-child{display:flex;flex-direction:column;min-width:0}
+.lesson-card > a:first-child > .lesson-media{order:1;margin-top:16px}
+.lesson-card > a:first-child > .lesson-meta{margin-top:0}
