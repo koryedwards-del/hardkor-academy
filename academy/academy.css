@@ -47,3 +47,10 @@
 .lesson-card > a:first-child{display:flex;flex-direction:column;min-width:0}
 .lesson-card > a:first-child > .lesson-media{order:1;margin-top:16px}
 .lesson-card > a:first-child > .lesson-meta{margin-top:0}
+
+.lesson-card:has(.library-media-link){grid-template-rows:auto auto;column-gap:32px;row-gap:16px}
+.lesson-card .library-details{grid-column:1;grid-row:1}
+.lesson-card .library-media-link{grid-column:1;grid-row:2}
+.lesson-card:has(.library-media-link) .library-transcript{grid-column:2;grid-row:2}
+.lesson-card:has(.library-media-link) .library-transcript h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){.lesson-card:has(.library-media-link) .library-transcript{grid-column:1;grid-row:3}}

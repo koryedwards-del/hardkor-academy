@@ -6,6 +6,16 @@ document.querySelectorAll('.lesson-grid .lesson-card').forEach(async card => {
   const heading = document.createElement('h4');
   heading.textContent = 'Transcript';
   section.append(heading);
+  const media = link.querySelector('.lesson-media');
+  if (media) {
+    const mediaLink = document.createElement('a');
+    mediaLink.href = link.href;
+    mediaLink.className = 'library-media-link';
+    mediaLink.setAttribute('aria-label', 'Watch ' + (link.querySelector('h3')?.textContent || 'training tip'));
+    mediaLink.append(media);
+    link.classList.add('library-details');
+    card.append(mediaLink);
+  }
   card.append(section);
   try {
     const response = await fetch(link.href, {cache:'no-cache'});
