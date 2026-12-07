@@ -1,0 +1,15 @@
+.academy {max-width:1100px; --yellow:#e8bd43; min-height:75vh}
+.academy-hero{text-align:center;padding:20px 0 28px}
+.academy-hero .page-intro{margin:20px auto 36px;color:var(--text-light)}
+.academy-hero .eyebrow{color:var(--yellow)}
+.academy-hero .section-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:0}
+.academy-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.academy-topics a{display:block;text-align:center;padding:18px 8px;background:var(--gray);border-bottom:2px solid var(--yellow);font-family:var(--font-heading);font-weight:800;font-size:clamp(1rem,3vw,1.5rem);text-transform:uppercase;text-decoration:none}
+.academy-category{border-top:1px solid var(--gray-mid);margin-top:32px;scroll-margin-top:20px}
+.academy-category .page-h2{margin-top:24px}
+.academy .article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.academy-article{max-width:800px}
+.academy-article .page-h1{font-size:clamp(2rem,5vw,3.5rem)}
+.academy-article article p{color:var(--text-light);line-height:1.8}
+.academy a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+@media(max-width:600px){.academy-topics{gap:6px}.academy-topics a{padding:12px 4px}}
