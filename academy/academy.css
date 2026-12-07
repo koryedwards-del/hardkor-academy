@@ -67,3 +67,14 @@
 .academy-article .transcript h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .academy-article .transcript p{margin:0 0 1em;line-height:1.7}
 @media(max-width:600px){.academy-article article{grid-template-columns:minmax(0,1fr)}.academy-article article > .transcript{grid-column:1}}
+
+/* Landing page: topic first, compact uncropped thumbnail second. */
+.lesson-library .lesson-card{display:block;padding:28px 0}
+.lesson-library .lesson-card > a:first-child{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:32px;align-items:center}
+.lesson-library .topic-copy{min-width:0}
+.lesson-library .topic-copy h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:8px 0 12px}
+.lesson-library .topic-copy .lesson-meta{margin:0}
+.lesson-library .topic-copy .topic-action{display:block;color:var(--yellow);margin-top:16px;font-weight:600}
+.lesson-library .lesson-card > a:first-child > .lesson-media{order:0;margin:0;aspect-ratio:16/9;background:#141414}
+.lesson-library .lesson-card .lesson-media img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.lesson-library .lesson-card > a:first-child{grid-template-columns:minmax(0,1fr);gap:20px}}
