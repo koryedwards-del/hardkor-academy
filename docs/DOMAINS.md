@@ -60,7 +60,7 @@ Landing (/) → /questionnaire/?create=1
   → purchaser portal + GET /api/programs/diet-pdf
 ```
 
-Stripe webhooks: `POST /api/webhooks/stripe` (payment mark-paid, PDF prep, email retries). Static site: **GitHub Pages** (`CNAME` → `thehardkordiet.com`). API: **Render** (`program-creator-3tzd.onrender.com`).
+Stripe webhooks: `POST /api/webhooks/stripe` (payment mark-paid, PDF prep, email retries). Static site: **GitHub Pages** (`CNAME` → `hardkoracademy.com`). API: **Render** (`program-creator-3tzd.onrender.com`).
 
 ## Questionnaire
 
@@ -74,4 +74,4 @@ Stripe webhooks: `POST /api/webhooks/stripe` (payment mark-paid, PDF prep, email
 
 ## Site
 
-**thehardkordiet.com** — GitHub Pages (landing + questionnaire + purchaser portal at `/createyourfoodplan/`). Legacy **burnandbuilddiet.com** remains in CORS for checkout compatibility; customer-facing mail uses **@thehardkordiet.com** (see `js/contactEmailData.js`, `server/dietEmail.js`). Public page links canonicalize to thehardkordiet.com where applicable (see `docs/domain-redirect-external.md`).
+**hardkoracademy.com** — GitHub Pages (landing + questionnaire + purchaser portal at `/createyourfoodplan/`). Legacy **burnandbuilddiet.com** remains in CORS for checkout compatibility; customer-facing mail uses **@thehardkordiet.com** (see `js/contactEmailData.js`, `server/dietEmail.js`). Public page links canonicalize to hardkoracademy.com where applicable (see `docs/domain-redirect-external.md`).
