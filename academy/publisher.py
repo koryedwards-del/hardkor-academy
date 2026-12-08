@@ -26,7 +26,7 @@ def publish(fields):
     if folder.exists(): raise ValueError("A training tip with this title already exists.")
     old=index.read_text(); template=(base/"article-template.txt").read_text()
     date=datetime.date.today().isoformat(); url="/academy/"+slug+"/"; poster=url+"thumbnail"+ext
-    replacements={"ARTICLE TITLE":esc(title),"ARTICLE DESCRIPTION":esc(desc),"ARTICLE-SLUG":slug,"ABSOLUTE THUMBNAIL URL":"https://thehardkordiet.com"+poster,"THUMBNAIL URL":poster,"VIDEO URL":url+"video.mp4","CATEGORY":esc(category),"YYYY-MM-DD":date,"PUBLICATION DATE":date,"TRANSCRIPT BODY":"</p><p>".join(esc(p).replace("\n","<br>") for p in re.split(r"\n\s*\n",transcript))}
+    replacements={"ARTICLE TITLE":esc(title),"ARTICLE DESCRIPTION":esc(desc),"ARTICLE-SLUG":slug,"ABSOLUTE THUMBNAIL URL":"https://hardkoracademy.com"+poster,"THUMBNAIL URL":poster,"VIDEO URL":url+"video.mp4","CATEGORY":esc(category),"YYYY-MM-DD":date,"PUBLICATION DATE":date,"TRANSCRIPT BODY":"</p><p>".join(esc(p).replace("\n","<br>") for p in re.split(r"\n\s*\n",transcript))}
     page=re.sub("|".join(map(re.escape,sorted(replacements,key=len,reverse=True))),lambda m:replacements[m.group()],template)
     card=f'<article class="lesson-card"><a href="{url}"><div class="lesson-media"><img src="{poster}" alt="" loading="lazy"><span class="play-mark">▶ Watch</span></div><p class="lesson-meta">By Kory Edwards · {date}</p><h3>{esc(title)}</h3><p>{esc(desc)}</p></a></article>'
     marker='<div class="lesson-grid">'
@@ -49,7 +49,7 @@ def publish(fields):
         raise
     try: git("push","origin","main")
     except Exception as e: raise ValueError("Saved in a local commit, but push failed. Run git push origin main to retry. "+str(e))
-    return "https://thehardkordiet.com"+url
+    return "https://hardkoracademy.com"+url
 FORM="""<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Academy Admin</title><style>body{background:#0a0a0a;color:#ddd;font:16px system-ui;max-width:720px;margin:48px auto;padding:20px}h1{color:#ffcc00}label{display:block;margin:20px 0}input,textarea,select{display:block;width:100%;box-sizing:border-box;background:#191919;color:#fff;border:1px solid #555;border-radius:5px;padding:12px;margin-top:8px;font:inherit}button{background:#ffcc00;color:#111;padding:14px 30px;border:0;border-radius:5px;font-weight:bold}a{color:#ffcc00}</style><h1>HARDKOR Academy Admin</h1><p>Publish a training tip</p><form method=post enctype=multipart/form-data><input type=hidden name=token value="TOKEN"><label>Title<input name=title required maxlength=150></label><label>Short description<textarea name=description required maxlength=500></textarea></label><label>Category<select name=category><option>Training</option><option>Nutrition</option><option>Recovery</option><option>Athlete success story</option></select></label><label>Thumbnail (up to 5 MB)<input type=file name=thumbnail accept="image/png,image/jpeg,image/webp" required></label><label>Video (MP4, up to 90 MB)<input type=file name=video accept="video/mp4" required></label><label>Transcript<textarea name=transcript rows=12 required></textarea></label><button>Publish training tip</button></form></html>"""
 class Handler(BaseHTTPRequestHandler):
     def reply(self,body,status=200):
