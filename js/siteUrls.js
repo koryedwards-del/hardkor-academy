@@ -1,4 +1,4 @@
-/** Canonical site URLs — thehardkordiet.com */
+/** Canonical site URLs — hardkoracademy.com */
 
 import { RENDER_API_ORIGIN } from './apiConfig.js';
 import { HARDKOR_FAQ_API_SLUG } from './faqPdfNamingHelpers.js';
@@ -10,7 +10,7 @@ import { HARDKOR_MENU_PLAN_WORKSHEET_API_SLUG } from './menuPlanWorksheetNamingH
 import { HARDKOR_SAMPLE_DIET_API_SLUG } from './sampleDietStaticNamingHelpers.js';
 import { HARDKOR_SAMPLE_DIET_TEST_API_SLUG } from './hardkorSampleDietTestPdfNamingHelpers.js';
 
-export const CREATOR_HOST_ORIGIN = 'https://thehardkordiet.com';
+export const CREATOR_HOST_ORIGIN = 'https://hardkoracademy.com';
 
 /** New program — questionnaire. */
 export const QUESTIONNAIRE_START_PATH = '/questionnaire/';
@@ -23,7 +23,7 @@ export const SAMPLE_DIET_DOWNLOAD_URL = `${RENDER_API_ORIGIN}/api/samples/${HARD
 export const SAMPLE_DIET_INLINE_URL = `${SAMPLE_DIET_DOWNLOAD_URL}?inline=1`;
 export const MENU_PLAN_WORKSHEET_PATH = '/menuplanworksheet/';
 export const MENU_PLAN_WORKSHEET_PUBLIC_URL = `${CREATOR_HOST_ORIGIN}${MENU_PLAN_WORKSHEET_PATH}`;
-export const MENU_PLAN_WORKSHEET_LINK_LABEL = 'thehardkordiet.com/menuplanworksheet';
+export const MENU_PLAN_WORKSHEET_LINK_LABEL = 'hardkoracademy.com/menuplanworksheet';
 export const MENU_PLAN_WORKSHEET_DOWNLOAD_URL = `${RENDER_API_ORIGIN}/api/samples/${HARDKOR_MENU_PLAN_WORKSHEET_API_SLUG}`;
 export const HARDKOR_FAQ_DOWNLOAD_URL = `${RENDER_API_ORIGIN}/api/samples/${HARDKOR_FAQ_API_SLUG}`;
 export const HARDKOR_PURCHASE_EMAIL_PREVIEW_URL = `${CREATOR_HOST_ORIGIN}${HARDKOR_PURCHASE_EMAIL_PREVIEW_PATH}`;
