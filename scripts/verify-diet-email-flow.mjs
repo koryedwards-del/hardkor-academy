@@ -6,7 +6,7 @@ import { resolvePublicSiteOrigin } from '../server/creatorSiteOrigin.js';
 import { purchaserPortalUrl, brandLogoUrl, siteOrigin } from '../server/dietPdfUrls.js';
 
 const LEGACY = /burnandbuilddiet\.com/i;
-const CANONICAL = 'thehardkordiet.com';
+const CANONICAL = 'hardkoracademy.com';
 
 function assertNoLegacy(label, url) {
   if (LEGACY.test(String(url))) {
@@ -16,7 +16,7 @@ function assertNoLegacy(label, url) {
 
 process.env.WEBPAGE_URL = 'https://burnandbuilddiet.com';
 const mappedOrigin = resolvePublicSiteOrigin();
-if (mappedOrigin !== 'https://thehardkordiet.com') {
+if (mappedOrigin !== 'https://hardkoracademy.com') {
   throw new Error(`Expected legacy env mapped to HARDKOR origin, got ${mappedOrigin}`);
 }
 
