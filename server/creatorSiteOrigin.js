@@ -7,7 +7,7 @@ const LEGACY_SITE = /burnandbuilddiet\.com/i;
 /** Allowed static-site origins (must match CORS allowlist in server/index.js). */
 export const CREATOR_SITE_ORIGINS = new Set([
   CREATOR_HOST_ORIGIN,
-  'https://www.thehardkordiet.com',
+  'https://www.hardkoracademy.com',
   'https://burnandbuilddiet.com',
   'https://www.burnandbuilddiet.com',
   'http://localhost:3000',
