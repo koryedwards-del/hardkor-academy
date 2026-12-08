@@ -98,3 +98,16 @@
 .lesson-library .library-details p:not(.lesson-meta){font-family:var(--font-body, 'Barlow', sans-serif);font-size:1.2rem;font-weight:500;line-height:1.55;color:var(--text-light)}
 .academy-article .transcript p,
 .lesson-card .library-transcript p{font-size:1.05rem;font-weight:400;line-height:1.8}
+
+/* Identical description typography on library and article pages. */
+.page.academy .lesson-library .lesson-card .topic-copy > p:not(.lesson-meta),
+.page.academy .lesson-library .lesson-card > a > p:not(.lesson-meta),
+.page.academy.academy-article article > p.article-description {
+  font: 500 1.2rem/1.55 'Barlow', sans-serif !important;
+  color: #D4D4D4 !important;
+  letter-spacing: normal;
+}
+.page.academy.academy-article article .transcript p {
+  font: 400 1.05rem/1.8 'Barlow', sans-serif;
+  color: #D4D4D4;
+}
