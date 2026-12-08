@@ -90,3 +90,11 @@
 .lesson-library .lesson-card{padding:28px 24px;background:#191919}
 .lesson-library .lesson-card:nth-child(even){background:#0c0c0c}
 @media(max-width:600px){.lesson-library .lesson-card{padding:24px 16px}}
+
+/* Editorial typography: distinguish introductions from transcript body copy. */
+.academy-article article > .article-description,
+.lesson-library .topic-copy > p:not(.lesson-meta),
+.lesson-library .lesson-card > a:first-child > p:not(.lesson-meta),
+.lesson-library .library-details p:not(.lesson-meta){font-size:1.2rem;font-weight:500;line-height:1.55}
+.academy-article .transcript p,
+.lesson-card .library-transcript p{font-size:1.05rem;font-weight:400;line-height:1.8}
