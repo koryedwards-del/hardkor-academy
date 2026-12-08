@@ -95,6 +95,6 @@
 .academy-article article > .article-description,
 .lesson-library .topic-copy > p:not(.lesson-meta),
 .lesson-library .lesson-card > a:first-child > p:not(.lesson-meta),
-.lesson-library .library-details p:not(.lesson-meta){font-size:1.2rem;font-weight:500;line-height:1.55}
+.lesson-library .library-details p:not(.lesson-meta){font-family:var(--font-body, 'Barlow', sans-serif);font-size:1.2rem;font-weight:500;line-height:1.55;color:var(--text-light)}
 .academy-article .transcript p,
 .lesson-card .library-transcript p{font-size:1.05rem;font-weight:400;line-height:1.8}
