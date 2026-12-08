@@ -28,7 +28,7 @@ def publish(fields):
     date=datetime.date.today().isoformat(); url="/academy/"+slug+"/"; poster=url+"thumbnail"+ext
     replacements={"ARTICLE TITLE":esc(title),"ARTICLE DESCRIPTION":esc(desc),"ARTICLE-SLUG":slug,"ABSOLUTE THUMBNAIL URL":"https://thehardkordiet.com"+poster,"THUMBNAIL URL":poster,"VIDEO URL":url+"video.mp4","CATEGORY":esc(category),"YYYY-MM-DD":date,"PUBLICATION DATE":date,"TRANSCRIPT BODY":"</p><p>".join(esc(p).replace("\n","<br>") for p in re.split(r"\n\s*\n",transcript))}
     page=re.sub("|".join(map(re.escape,sorted(replacements,key=len,reverse=True))),lambda m:replacements[m.group()],template)
-    card=f'<article class="lesson-card"><a href="{url}"><div class="lesson-media"><img src="{poster}" alt="" loading="lazy"><span class="play-mark">▶ Watch</span></div><p class="lesson-meta">{date}</p><h3>{esc(title)}</h3><p>{esc(desc)}</p></a></article>'
+    card=f'<article class="lesson-card"><a href="{url}"><div class="lesson-media"><img src="{poster}" alt="" loading="lazy"><span class="play-mark">▶ Watch</span></div><p class="lesson-meta">By Kory Edwards · {date}</p><h3>{esc(title)}</h3><p>{esc(desc)}</p></a></article>'
     marker='<div class="lesson-grid">'
     if old.count(marker)!=1: raise ValueError("Academy grid marker missing.")
     new=old.replace(marker,marker+"\n"+card,1)
