@@ -54,7 +54,7 @@
     <h1 class="page-h1">ARTICLE TITLE</h1>
     <p class="lesson-meta">By Kory Edwards · <time datetime="YYYY-MM-DD">PUBLICATION DATE</time></p>
     <p class="article-description">ARTICLE DESCRIPTION</p>
-    <video class="lesson-video" controls playsinline preload="metadata" poster="THUMBNAIL URL">
+    <video class="lesson-video" controls playsinline preload="none" poster="THUMBNAIL URL">
       <source src="VIDEO URL" type="video/mp4">
       Your browser does not support video playback. <a href="VIDEO URL">Open the video</a>.
     </video>
